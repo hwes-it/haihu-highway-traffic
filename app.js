@@ -222,7 +222,7 @@ function renderSnow() {
   $("snow-body").innerHTML = `
     <div class="tunnel-select">➤&nbsp; 國五 - 雪山隧道</div>
     <div class="snow-time"><span>◷ 資料時間 <b class="time-pill">${fmtT(genT)}</b></span>
-      <span>⟳ 下次更新 ${fmtT(genT + 5*60000)}</span></div>
+      <span>⟳ 下次更新 ${fmtT(genT + 3*60000)}</span></div>
     <div class="snow-cards">
       ${laneCard("左線", d.left, "#2f7bff", rec === "左線")}
       ${laneCard("右線", d.right, "#fb7c1e", rec === "右線")}
@@ -246,7 +246,7 @@ function isStale(road) {
   return isNaN(t) || Date.now() - t > 30 * 60 * 1000;
 }
 function renderAll() {
-  $("data-time").textContent = `資料時間：${DATA.generatedAt}（每5分鐘自動更新國1/國3/雪隧）`;
+  $("data-time").textContent = `資料時間：${DATA.generatedAt}（每3分鐘自動更新國1/國3/雪隧）`;
   const gen = Date.parse(DATA.generatedAt.replace(" ", "T") + "+08:00");
   if (!isNaN(gen) && Date.now() - gen > 30 * 60 * 1000) {
     $("stale").hidden = false;
