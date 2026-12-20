@@ -331,3 +331,19 @@ $("refresh").onclick = () => loadData().catch(() => alert("更新失敗，請檢
 loadData().catch(e => { $("data-time").textContent = "路況載入失敗：" + e.message; });
 setInterval(() => { if (!document.hidden) loadData().catch(() => {}); }, 180000);
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+
+/* ---------- 分頁切換 ---------- */
+function showPage(page) {
+  document.querySelectorAll("[data-page]").forEach(el =>
+    el.style.display = el.dataset.page === page ? "" : "none");
+  document.querySelectorAll("[data-nav]").forEach(b =>
+    b.classList.toggle("on", b.dataset.nav === page));
+  if (location.hash !== "#" + page) history.replaceState(null, "", "#" + page);
+  window.scrollTo({top: 0});
+}
+document.querySelectorAll("[data-nav]").forEach(b =>
+  b.onclick = () => showPage(b.dataset.nav));
+document.querySelectorAll("[data-goto]").forEach(a =>
+  a.onclick = e => { e.preventDefault(); showPage(a.dataset.goto); });
+showPage(["home","cross","trip","snow","traffic"].includes(location.hash.slice(1))
+  ? location.hash.slice(1) : "home");

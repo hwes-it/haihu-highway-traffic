@@ -53,3 +53,8 @@ footer{color:#8fa9cf;font-size:13px;padding:10px 4px 30px}
 .lane-cars .car{top:5px}
 #snow .seg-control button{font-size:18px;padding:14px;border-radius:16px}
 #snow .seg-control button.on{background:#0a7d3b;color:#fff;border-color:#0a7d3b}
+body{padding-bottom:84px}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(7,20,42,.97);border-top:1px solid rgba(255,255,255,.16);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.bottom-nav button{background:none;border:0;color:#8fa9cf;font-size:20px;padding:6px 0 2px;display:flex;flex-direction:column;align-items:center;gap:1px;border-radius:12px}
+.bottom-nav button span{font-size:12px}
+.bottom-nav button.on{color:#ffd166;background:rgba(255,183,3,.14);font-weight:700}

@@ -9,10 +9,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
-<header class="hero">
+<header class="hero" data-page="home">
   <div class="hero-top">
     <div>
       <h1>高速公路路況與路線建議</h1>
@@ -22,11 +22,11 @@
   </div>
   <div id="stale" class="stale" hidden></div>
   <div id="overview" class="stats"></div>
-  <a class="snow-entry" href="#snow">雪隧路線選擇<span>走雪隧還是改北宜？點我看建議 ↓</span></a>
+  <a class="snow-entry" href="#snow" data-goto="snow">雪隧路線選擇<span>走雪隧還是改北宜？點我看建議 ↓</span></a>
 </header>
 
 <main>
-<section class="panel" id="cross">
+<section class="panel" id="cross" data-page="cross">
   <h2>☆ 跨交流道查詢 <small>常用功能</small></h2>
   <p class="hint">任一國道／快速公路交流道到另一交流道，經系統交流道自動接路，依目前車速算最快路徑。</p>
   <label>出發交流道<select id="from"></select></label>
@@ -39,13 +39,13 @@
   <div id="cross-result" class="result" aria-live="polite"></div>
 </section>
 
-<section class="panel" id="favorites">
+<section class="panel" id="favorites" data-page="cross">
   <h2>☆ 我的常用</h2>
   <p class="hint">存在這台裝置的瀏覽器（localStorage），不會上傳，也不會跟 Muse 版同步。點一下就查詢。</p>
   <div id="fav-list"></div>
 </section>
 
-<section class="panel" id="trip">
+<section class="panel" id="trip" data-page="trip">
   <h2>旅程規劃</h2>
   <p class="hint">比較國1平面／國1高架／國3／台61西濱，依目前車速估時間。</p>
   <div class="row">
@@ -60,7 +60,7 @@
   <div id="trip-favs"></div>
 </section>
 
-<section class="panel snow" id="snow">
+<section class="panel snow" id="snow" data-page="snow">
   <h2><span class="snow-tag">雪隧專區</span> 雪隧路線選擇</h2>
   <div class="row seg-control" role="tablist">
     <button type="button" data-dir="south" class="on">↓ 往宜蘭</button>
@@ -69,12 +69,12 @@
   <div id="snow-body"></div>
 </section>
 
-<section class="panel">
+<section class="panel" data-page="traffic">
   <h2>目前最塞路段</h2>
   <div id="jam"></div>
 </section>
 
-<section class="panel">
+<section class="panel" data-page="traffic">
   <h2>各路段車速</h2>
   <div class="row seg-control">
     <button type="button" data-tab="freeway" class="on">國道</button>
@@ -84,7 +84,7 @@
   <div id="road-body"></div>
 </section>
 
-<section class="panel">
+<section class="panel" data-page="traffic">
   <h2>路況事件</h2>
   <div id="events"></div>
   <h3>警廣即時路況（國道相關）</h3>
@@ -97,6 +97,13 @@
   <p><a href="https://www.1968services.tw/freeway/5" target="_blank" rel="noopener">查看雪隧最新路況</a>・<a href="https://1968.freeway.gov.tw/" target="_blank" rel="noopener">高速公路1968</a></p>
 </footer>
 </main>
-<script src="app.js?v=3"></script>
+<nav class="bottom-nav" aria-label="功能切換">
+  <button type="button" data-nav="home" class="on">⌂<span>總覽</span></button>
+  <button type="button" data-nav="cross">☆<span>跨交流道</span></button>
+  <button type="button" data-nav="trip">➤<span>旅程</span></button>
+  <button type="button" data-nav="snow">❄<span>雪隧</span></button>
+  <button type="button" data-nav="traffic">▦<span>路況</span></button>
+</nav>
+<script src="app.js?v=4"></script>
 </body>
 </html>
