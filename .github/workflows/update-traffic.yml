@@ -1,0 +1,41 @@
+name: 更新路況資料
+
+on:
+  schedule:
+    # 每 10 分鐘（GitHub 排程可能延遲幾分鐘，屬正常）
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: traffic-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 抓取最新路況
+        env:
+          # 選用：到 TDX 申請金鑰後，在 repo Settings → Secrets and variables
+          # → Actions 新增這兩個 secret，可更新更多道路；沒設定也能運作。
+          TDX_CLIENT_ID: ${{ secrets.TDX_CLIENT_ID }}
+          TDX_CLIENT_SECRET: ${{ secrets.TDX_CLIENT_SECRET }}
+        run: python3 scripts/fetch_traffic.py
+      - name: 有變更才提交
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/traffic.json
+          if git diff --cached --quiet; then
+            echo "路況無變更，不提交"
+          else
+            git commit -m "更新路況資料 $(date -u +%FT%TZ)"
+            git push
+          fi
