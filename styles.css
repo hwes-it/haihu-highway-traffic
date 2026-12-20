@@ -32,9 +32,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 6px;b
 .lane{height:54px;border-bottom:3px dashed rgba(255,255,255,.35);position:relative}
 .lane:last-child{border-bottom:0}.lane.rec{background:rgba(255,183,3,.14)}
 .lane-label{position:absolute;left:8px;top:6px;font-size:13px;color:#ffd166;z-index:2}
-.car{position:absolute;top:22px;width:42px;height:20px;border-radius:7px;background:linear-gradient(135deg,#ffd60a,#fb8500);
- animation:drive linear infinite}
-.car::after{content:"";position:absolute;left:9px;top:-7px;width:22px;height:10px;border-radius:5px;background:#ffe8a3}
+.car{position:absolute;top:20px;width:56px;height:28px;animation:drive linear infinite;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
 @keyframes drive{from{left:-50px}to{left:105%}}
 footer{color:#8fa9cf;font-size:13px;padding:10px 4px 30px}
 @media(max-width:560px){h1{font-size:22px}.row{flex-direction:column}}

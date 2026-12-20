@@ -168,6 +168,18 @@ function queryTrip() {
 }
 
 /* ---------- 雪隧 ---------- */
+// 休旅車俯視圖示（車頭朝右）：左線藍色、右線珊瑚紅
+const suvSVG = color => `<svg viewBox="0 0 64 32" width="56" height="28" aria-hidden="true">
+  <rect x="6" y="2" width="11" height="5" rx="2" fill="#111827"/><rect x="6" y="25" width="11" height="5" rx="2" fill="#111827"/>
+  <rect x="46" y="2" width="11" height="5" rx="2" fill="#111827"/><rect x="46" y="25" width="11" height="5" rx="2" fill="#111827"/>
+  <path d="M4 9 Q4 5 10 5 L42 5 Q56 5 60 12 Q62 16 60 20 Q56 27 42 27 L10 27 Q4 27 4 23 Z" fill="${color}"/>
+  <path d="M14 8 L34 8 Q40 8 44 12 L44 20 Q40 24 34 24 L14 24 Q11 16 14 8Z" fill="#0f2438" opacity=".88"/>
+  <rect x="17" y="9" width="15" height="14" rx="3" fill="${color}" opacity=".55"/>
+  <rect x="15" y="7" width="20" height="2.4" rx="1.2" fill="#e5e7eb" opacity=".85"/>
+  <rect x="15" y="22.6" width="20" height="2.4" rx="1.2" fill="#e5e7eb" opacity=".85"/>
+  <circle cx="58" cy="10" r="2.2" fill="#fef9c3"/><circle cx="58" cy="22" r="2.2" fill="#fef9c3"/>
+  <rect x="4" y="9" width="2.6" height="5" rx="1.3" fill="#ef4444"/><rect x="4" y="18" width="2.6" height="5" rx="1.3" fill="#ef4444"/>
+</svg>`;
 function roadTime(key, dirLabel) {
   const road = DATA.roads.find(r => r.key === key);
   const dir = road?.directions.find(d => d.label === dirLabel);
@@ -194,11 +206,11 @@ function renderSnow() {
   $("snow-body").innerHTML = `
     <div class="tunnel">
       <div class="lane ${rec==="左線"?"rec":""}"><span class="lane-label">左線 ${d.left} km/h${rec==="左線"?" ★建議":""}</span>
-        <div class="car" style="animation-duration:${carDur(d.left)}s"></div>
-        <div class="car" style="animation-duration:${carDur(d.left)}s;animation-delay:-${carDur(d.left)/2}s"></div></div>
+        <div class="car" style="animation-duration:${carDur(d.left)}s">${suvSVG("#38bdf8")}</div>
+        <div class="car" style="animation-duration:${carDur(d.left)}s;animation-delay:-${carDur(d.left)/2}s">${suvSVG("#38bdf8")}</div></div>
       <div class="lane ${rec==="右線"?"rec":""}"><span class="lane-label">右線 ${d.right} km/h${rec==="右線"?" ★建議":""}</span>
-        <div class="car" style="animation-duration:${carDur(d.right)}s;animation-delay:-1s"></div>
-        <div class="car" style="animation-duration:${carDur(d.right)}s;animation-delay:-${carDur(d.right)/2+1}s"></div></div>
+        <div class="car" style="animation-duration:${carDur(d.right)}s;animation-delay:-1s">${suvSVG("#fb7185")}</div>
+        <div class="car" style="animation-duration:${carDur(d.right)}s;animation-delay:-${carDur(d.right)/2+1}s">${suvSVG("#fb7185")}</div></div>
     </div>
     <div class="card best"><b>建議走${rec}</b>（${dirLabel}左線 ${d.left}、右線 ${d.right} km/h；
       雪隧全程約 ${fmtMin(tunnelMin)}）。速差不大時請勿頻繁變換車道。</div>
