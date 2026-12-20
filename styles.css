@@ -36,3 +36,20 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 6px;b
 @keyframes drive{from{left:-50px}to{left:105%}}
 footer{color:#8fa9cf;font-size:13px;padding:10px 4px 30px}
 @media(max-width:560px){h1{font-size:22px}.row{flex-direction:column}}
+.tunnel-select{background:#2f6bff;color:#fff;font-weight:700;font-size:19px;text-align:center;border-radius:18px;padding:16px 12px;margin:12px 0}
+.snow-time{display:flex;justify-content:space-between;gap:8px;background:rgba(0,0,0,.35);border-radius:16px;padding:12px 16px;color:#dbe7ff;font-size:15px;flex-wrap:wrap}
+.time-pill{background:#0a7d3b;color:#fff;border-radius:999px;padding:2px 12px}
+.snow-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.lane-card{background:#14161a;border:3px solid;border-radius:28px;padding:20px 8px 14px;text-align:center;color:#f3f4f6;overflow:hidden}
+.lane-card.rec{box-shadow:0 0 0 2px rgba(255,183,3,.55),0 0 22px rgba(255,183,3,.25)}
+.lane-name{font-size:44px;font-weight:800;letter-spacing:2px}
+.lane-cap{color:#9ca3af;margin-top:14px;font-size:15px}
+.lane-speed{font-size:58px;font-weight:800;line-height:1.1}
+.lane-speed small,.lane-min small{font-size:16px;color:#9ca3af;font-weight:600}
+.lane-min{font-size:40px;font-weight:800;line-height:1.15}
+.lane-badge{display:inline-block;margin-top:12px;border:1.5px solid #6b7280;color:#e5e7eb;border-radius:999px;padding:5px 18px;font-size:15px}
+.lane-card.rec .lane-badge{border-color:#ffb703;color:#ffd166}
+.lane-cars{position:relative;height:38px;margin-top:10px;overflow:hidden}
+.lane-cars .car{top:5px}
+#snow .seg-control button{font-size:18px;padding:14px;border-radius:16px}
+#snow .seg-control button.on{background:#0a7d3b;color:#fff;border-color:#0a7d3b}

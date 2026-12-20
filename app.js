@@ -203,14 +203,29 @@ function renderSnow() {
     ["台9北宜公路", beiyi, false], ["台2濱海公路", binhai, false],
   ].sort((a,b) => a[1]-b[1]);
   const carDur = v => Math.max(3, 160 / Math.max(v, 10));
+  const genT = Date.parse(DATA.generatedAt.replace(" ", "T") + "+08:00");
+  const fmtT = t => isNaN(t) ? "--:--" : new Date(t).toLocaleTimeString("zh-TW",{hour:"numeric",minute:"2-digit",hour12:false,timeZone:"Asia/Taipei"});
+  const laneMin = v => 12.9 / Math.max(v, 5) * 60;
+  const laneCard = (name, v, color, isRec) => `
+    <div class="lane-card ${isRec ? "rec" : ""}" style="border-color:${color}">
+      <div class="lane-name">${name === "左線" ? "‹ " : ""}${name}${name === "右線" ? " ›" : ""}</div>
+      <div class="lane-cap">車速</div>
+      <div class="lane-speed">${v}<small> km/h</small></div>
+      <div class="lane-cap">預估通過雪隧</div>
+      <div class="lane-min">${Math.round(laneMin(v))}<small> 分鐘</small></div>
+      <div class="lane-badge">${isRec ? "★ 建議走這線" : "—"}</div>
+      <div class="lane-cars">
+        <div class="car" style="animation-duration:${carDur(v)}s">${suvSVG(color)}</div>
+        <div class="car" style="animation-duration:${carDur(v)}s;animation-delay:-${carDur(v)/2}s">${suvSVG(color)}</div>
+      </div>
+    </div>`;
   $("snow-body").innerHTML = `
-    <div class="tunnel">
-      <div class="lane ${rec==="左線"?"rec":""}"><span class="lane-label">左線 ${d.left} km/h${rec==="左線"?" ★建議":""}</span>
-        <div class="car" style="animation-duration:${carDur(d.left)}s">${suvSVG("#38bdf8")}</div>
-        <div class="car" style="animation-duration:${carDur(d.left)}s;animation-delay:-${carDur(d.left)/2}s">${suvSVG("#38bdf8")}</div></div>
-      <div class="lane ${rec==="右線"?"rec":""}"><span class="lane-label">右線 ${d.right} km/h${rec==="右線"?" ★建議":""}</span>
-        <div class="car" style="animation-duration:${carDur(d.right)}s;animation-delay:-1s">${suvSVG("#fb7185")}</div>
-        <div class="car" style="animation-duration:${carDur(d.right)}s;animation-delay:-${carDur(d.right)/2+1}s">${suvSVG("#fb7185")}</div></div>
+    <div class="tunnel-select">➤&nbsp; 國五 - 雪山隧道</div>
+    <div class="snow-time"><span>◷ 資料時間 <b class="time-pill">${fmtT(genT)}</b></span>
+      <span>⟳ 下次更新 ${fmtT(genT + 5*60000)}</span></div>
+    <div class="snow-cards">
+      ${laneCard("左線", d.left, "#2f7bff", rec === "左線")}
+      ${laneCard("右線", d.right, "#fb7c1e", rec === "右線")}
     </div>
     <div class="card best"><b>建議走${rec}</b>（${dirLabel}左線 ${d.left}、右線 ${d.right} km/h；
       雪隧全程約 ${fmtMin(tunnelMin)}）。速差不大時請勿頻繁變換車道。</div>
