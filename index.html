@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>高速公路路況與路線建議</title>
+<meta name="description" content="國道與快速公路車速、跨交流道最快路徑、雪隧左右線建議">
+<meta name="theme-color" content="#0b1e3a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-top">
+    <div>
+      <h1>高速公路路況與路線建議</h1>
+      <p id="data-time">載入路況中…</p>
+    </div>
+    <button id="refresh" type="button">更新路況</button>
+  </div>
+  <div id="stale" class="stale" hidden></div>
+  <div id="overview" class="stats"></div>
+  <a class="snow-entry" href="#snow">雪隧路線選擇<span>走雪隧還是改北宜？點我看建議 ↓</span></a>
+</header>
+
+<main>
+<section class="panel" id="cross">
+  <h2>☆ 跨交流道查詢 <small>常用功能</small></h2>
+  <p class="hint">任一國道／快速公路交流道到另一交流道，經系統交流道自動接路，依目前車速算最快路徑。</p>
+  <label>出發交流道<select id="from"></select></label>
+  <button id="swap" type="button" class="ghost">⇅ 交換起訖</button>
+  <label>目的交流道<select id="to"></select></label>
+  <div class="row">
+    <button id="query" type="button" class="primary">查詢最快路徑</button>
+    <button id="save-cross" type="button">☆ 存為常用跨交流道</button>
+  </div>
+  <div id="cross-result" class="result" aria-live="polite"></div>
+</section>
+
+<section class="panel" id="favorites">
+  <h2>☆ 我的常用</h2>
+  <p class="hint">存在這台裝置的瀏覽器（localStorage），不會上傳，也不會跟 Muse 版同步。點一下就查詢。</p>
+  <div id="fav-list"></div>
+</section>
+
+<section class="panel" id="trip">
+  <h2>旅程規劃</h2>
+  <p class="hint">比較國1平面／國1高架／國3／台61西濱，依目前車速估時間。</p>
+  <div class="row">
+    <label>出發<select id="trip-from"></select></label>
+    <label>目的<select id="trip-to"></select></label>
+  </div>
+  <div class="row">
+    <button id="trip-query" type="button" class="primary">比較路線</button>
+    <button id="save-trip" type="button">☆ 存為常用旅程</button>
+  </div>
+  <div id="trip-result" class="result" aria-live="polite"></div>
+  <div id="trip-favs"></div>
+</section>
+
+<section class="panel snow" id="snow">
+  <h2><span class="snow-tag">雪隧專區</span> 雪隧路線選擇</h2>
+  <div class="row seg-control" role="tablist">
+    <button type="button" data-dir="south" class="on">南下（往宜蘭）</button>
+    <button type="button" data-dir="north">北上（往台北）</button>
+  </div>
+  <div id="snow-body"></div>
+</section>
+
+<section class="panel">
+  <h2>目前最塞路段</h2>
+  <div id="jam"></div>
+</section>
+
+<section class="panel">
+  <h2>各路段車速</h2>
+  <div class="row seg-control">
+    <button type="button" data-tab="freeway" class="on">國道</button>
+    <button type="button" data-tab="express">快速公路</button>
+  </div>
+  <label>選擇道路<select id="road-select"></select></label>
+  <div id="road-body"></div>
+</section>
+
+<section class="panel">
+  <h2>路況事件</h2>
+  <div id="events"></div>
+  <h3>警廣即時路況（國道相關）</h3>
+  <div id="pbs"></div>
+</section>
+
+<footer>
+  <p id="source-note"></p>
+  <p>資料來源：<a href="https://www.1968services.tw/" target="_blank" rel="noopener">高速公路資訊網 1968services.tw</a>（彙整政府開放資料）・交通部高速公路局「交通資料庫」・警察廣播電臺。標示「快照」的道路不是即時資料，請以現場與官方公告為準，駕駛中請勿操作手機。</p>
+  <p><a href="https://www.1968services.tw/freeway/5" target="_blank" rel="noopener">查看雪隧最新路況</a>・<a href="https://1968.freeway.gov.tw/" target="_blank" rel="noopener">高速公路1968</a></p>
+</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
