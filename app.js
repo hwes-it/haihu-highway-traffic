@@ -219,7 +219,7 @@ function isStale(road) {
   return isNaN(t) || Date.now() - t > 30 * 60 * 1000;
 }
 function renderAll() {
-  $("data-time").textContent = `資料時間：${DATA.generatedAt}（每10分鐘自動更新國1/國3/雪隧）`;
+  $("data-time").textContent = `資料時間：${DATA.generatedAt}（每5分鐘自動更新國1/國3/雪隧）`;
   const gen = Date.parse(DATA.generatedAt.replace(" ", "T") + "+08:00");
   if (!isNaN(gen) && Date.now() - gen > 30 * 60 * 1000) {
     $("stale").hidden = false;
@@ -302,4 +302,5 @@ document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
 $("road-select").onchange = renderRoad;
 $("refresh").onclick = () => loadData().catch(() => alert("更新失敗，請檢查網路"));
 loadData().catch(e => { $("data-time").textContent = "路況載入失敗：" + e.message; });
+setInterval(() => { if (!document.hidden) loadData().catch(() => {}); }, 180000);
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
