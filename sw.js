@@ -1,4 +1,4 @@
-const CACHE = "highway-pwa-v1";
+const CACHE = "highway-pwa-v2";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "manifest.webmanifest",
                "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", e => {
@@ -11,14 +11,14 @@ self.addEventListener("activate", e => {
 });
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
-  if (url.pathname.endsWith("data/traffic.json")) {
-    // 路況：網路優先，失敗才用快取
-    e.respondWith(fetch(e.request).then(r => {
+  // 全部網路優先（改版立刻生效），沒網路才用快取
+  e.respondWith(fetch(e.request).then(r => {
+    if (r.ok && e.request.method === "GET") {
       const copy = r.clone();
-      caches.open(CACHE).then(c => c.put("data/traffic.json", copy));
-      return r;
-    }).catch(() => caches.match("data/traffic.json")));
-    return;
-  }
-  e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request)));
+      const key = url.pathname.endsWith("data/traffic.json") ? "data/traffic.json" : e.request;
+      caches.open(CACHE).then(c => c.put(key, copy));
+    }
+    return r;
+  }).catch(() => caches.match(e.request).then(hit => hit ||
+    (url.pathname.endsWith("data/traffic.json") ? caches.match("data/traffic.json") : undefined))));
 });
